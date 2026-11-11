@@ -81,5 +81,5 @@ fn userInfo() void {
 }
 
 fn footerNote() void {
-    dom.setHtml("footer-note", "<p><small>&copy; 2026 ionova.net ver:1.0.0</small></p>");
+    dom.setHtml("footer-note", "<p><small>&copy; 2026 ionova.net ver:0.1.0</small></p>");
 }

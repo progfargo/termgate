@@ -1,6 +1,6 @@
 .{
     .name = .termgate,
-    .version = "1.0.0",
+    .version = "0.1.0",
     .fingerprint = 0x2a917bff09ff5129, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{

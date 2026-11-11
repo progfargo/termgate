@@ -30,7 +30,7 @@ pub const Status = struct {
     disk_free_bytes: u64,
 };
 
-pub const version = "0.0.0";
+pub const version = "1.0.0";
 
 /// Collects the current status. Strings live in `arena`.
 pub fn collect(arena: std.mem.Allocator, io: Io, root: Io.Dir, disk_path: [:0]const u8) !Status {

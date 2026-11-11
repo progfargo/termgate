@@ -342,7 +342,7 @@ fn handshake(c: *Conn, opts: Options) !void {
         .verbose = false,
         .pedantic = false,
         .lang = "zig",
-        .version = "0.0.0",
+        .version = "1.0.0",
         .protocol = 1,
         .name = opts.name,
         .echo = opts.echo,

@@ -206,15 +206,17 @@ There is no JetStream: the relay keeps no state. Use counters, access keys, audi
 
 ```
 termgate/
-  docs/        design
-  lib/core/    shared Zig package: nats, nkeys, jwt, auth callout, session requests and approvals, tls (no UI)
-  termgate/    the authority, its web panel and the relay: the server
-               program and its API (src/server), the panel's single-page
-               app (src/spa, one file per page under src/spa/pages) and
-               the page around it (web/: index.html, the JS glue, style
-               sheet, fonts)
-  tgterm/      user client (CLI)
-  tgnode/      gateway agent
+  README.md, LICENSE
+  docs/          design
+  termgate/      the source
+    lib/core/    shared Zig package: nats, nkeys, jwt, auth callout, session requests and approvals, tls (no UI)
+    termgate/    the authority, its web panel and the relay: the server
+                 program and its API (src/server), the panel's single-page
+                 app (src/spa, one file per page under src/spa/pages) and
+                 the page around it (web/: index.html, the JS glue, style
+                 sheet, fonts)
+    tgterm/      user client (CLI)
+    tgnode/      gateway agent
 ```
 
 Each binary builds on its own with its own `build.zig` and `build.zig.zon`, and depends on `lib/core` through `.path = "../lib/core"`. External dependencies are pinned with `url` + `hash`.
@@ -227,7 +229,7 @@ Each binary builds on its own with its own `build.zig` and `build.zig.zon`, and 
 - Lists are searched and paged on the server: a search box in the header, 20 rows a page, page numbers under the list, the search word marked in the rows (nodes, users, sessions, audit).
 - Installable (PWA): a manifest and icons let phones and desktops install the panel as an app. Nothing is kept for offline use, so there is no service worker.
 
-- Users, roles and rights. A right is a module and one of its actions (`termgate/src/rights.zig`): panel (sign in), nodes (browse, insert, update, delete), sessions (browse, watch, read logs, end), audit (browse), users (browse, insert, update, reset password, delete, see roles, give roles, take roles, give terminal access), roles (browse, insert, update, delete, change rights), profile (browse, change own password), configuration (browse, update), help (browse), terminal (connect). Rights are given to roles and roles to users; a user without a role has no right. Tables: `role`, `roleRight`, `userRole`. A new database has the roles `admin` (every right but terminal:connect), `auditor` (reading, and its own password) and `terminal_user` (terminal:connect). The server checks the right on every call; the panel shows only the pages and buttons the user has the right for. The rules:
+- Users, roles and rights. A right is a module and one of its actions (`termgate/termgate/src/rights.zig`): panel (sign in), nodes (browse, insert, update, delete), sessions (browse, watch, read logs, end), audit (browse), users (browse, insert, update, reset password, delete, see roles, give roles, take roles, give terminal access), roles (browse, insert, update, delete, change rights), profile (browse, change own password), configuration (browse, update), help (browse), terminal (connect). Rights are given to roles and roles to users; a user without a role has no right. Tables: `role`, `roleRight`, `userRole`. A new database has the roles `admin` (every right but terminal:connect), `auditor` (reading, and its own password) and `terminal_user` (terminal:connect). The server checks the right on every call; the panel shows only the pages and buttons the user has the right for. The rules:
   - The superuser is the first user, named `superuser` (`termgate init`): every right. Nobody can change it, block it, delete it, give it a new password, or give or take its roles; it changes its own password in its profile.
   - The role `admin` cannot be deleted, and only the superuser changes it. The last user with the role `admin` cannot be deleted or lose the role.
   - Acting as another user (users.select): only the superuser may do it, and it is no right a role gives. The superuser sees and uses the panel as another user does, with that user's rights, until it goes back (users.unselect). The audit names both ("superuser as veli"). Used to test what a role allows.

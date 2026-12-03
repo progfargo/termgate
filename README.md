@@ -47,18 +47,18 @@ Requirements: Zig 0.17.1 to build, and `nats-server` 2.10 or later on the server
 ### Build
 
 ```sh
-cd termgate && zig build -Doptimize=ReleaseSafe     # zig-out/bin/termgate, zig-out/web
-cd tgterm   && zig build -Doptimize=ReleaseSafe     # zig-out/bin/tgterm
-cd tgnode   && zig build -Doptimize=ReleaseSafe     # zig-out/bin/tgnode
+cd termgate/termgate && zig build -Doptimize=ReleaseSafe     # zig-out/bin/termgate, zig-out/web
+cd termgate/tgterm   && zig build -Doptimize=ReleaseSafe     # zig-out/bin/tgterm
+cd termgate/tgnode   && zig build -Doptimize=ReleaseSafe     # zig-out/bin/tgnode
 # a gateway with another CPU, e.g. ARMv6 (Raspberry Pi Zero):
-cd tgnode   && zig build -Doptimize=ReleaseSafe -Dtarget=arm-linux-musleabi -Dcpu=arm1176jzf_s
+cd termgate/tgnode   && zig build -Doptimize=ReleaseSafe -Dtarget=arm-linux-musleabi -Dcpu=arm1176jzf_s
 ```
 
 A release build asks for an authenticator code at sign-in (set up with a QR code at the first sign-in). A debug build does not ask, and listens on localhost only.
 
 ### Server
 
-1. Copy `termgate/zig-out/` to the server, e.g. as `/opt/termgate` (`bin/termgate` and `web/` must stay side by side). Put `nats-server` on the PATH or next to `termgate`.
+1. Copy `termgate/termgate/zig-out/` to the server, e.g. as `/opt/termgate` (`bin/termgate` and `web/` must stay side by side). Put `nats-server` on the PATH or next to `termgate`.
 2. Choose the folder termgate will run in, and set it up once from there. termgate keeps everything it has (database, keys, relay configuration) in a `data` folder inside it, here `/var/lib/termgate/data`. `--relay` is the address gateways and users will use to reach the relay:
    ```sh
    mkdir -p /var/lib/termgate && cd /var/lib/termgate
@@ -70,7 +70,7 @@ A release build asks for an authenticator code at sign-in (set up with a QR code
    /opt/termgate/bin/termgate service
    ```
    The panel listens on 127.0.0.1:8080, and the relay on port 4222.
-4. Put nginx in front of the panel for HTTPS: `termgate/deploy/nginx-site.conf`. Open port 4222 in the firewall.
+4. Put nginx in front of the panel for HTTPS: `termgate/termgate/deploy/nginx-site.conf`. Open port 4222 in the firewall.
 5. Sign in as `superuser`, then create your admins: give them the `admin` role. Keep more than one admin, because there is no password reset on the server.
 
 ### A gateway (node)
@@ -101,16 +101,16 @@ A release build asks for an authenticator code at sign-in (set up with a QR code
 
 Everything on one machine, from the source tree (debug build, panel on http://127.0.0.1:8080):
 
-1. `cd termgate && zig build && ./zig-out/bin/termgate init --relay 127.0.0.1`. This prints the superuser's password.
+1. `cd termgate/termgate && zig build && ./zig-out/bin/termgate init --relay 127.0.0.1`. This prints the superuser's password.
 2. `./zig-out/bin/termgate run`
 3. In the panel, sign in as `superuser`. Go to **Nodes → New** `test_gw`, and copy the node key.
-4. `cd tgnode && zig build && mkdir -p /tmp/tgtest && cd /tmp/tgtest && <repo>/tgnode/zig-out/bin/tgnode --node-key tg1-...`
+4. `cd termgate/tgnode && zig build && mkdir -p /tmp/tgtest && cd /tmp/tgtest && <repo>/termgate/tgnode/zig-out/bin/tgnode --node-key tg1-...`
 5. In the panel, approve `test_gw`. It shows as online.
 6. In the panel, go to **Users → New** `alice`, then **Roles**: `terminal_user`, then **Edit → Nodes**: `test_*`, then **Access Key**: 5 sessions.
-7. `cd tgterm && zig build && ./zig-out/bin/tgterm --access-key tg1-... test_gw`. You get a shell on the "gateway".
+7. `cd termgate/tgterm && zig build && ./zig-out/bin/tgterm --access-key tg1-... test_gw`. You get a shell on the "gateway".
 8. In the panel, under **Sessions**, check that the session is open. Try **Watch** and **Log**, then **End**.
 
-Automated tests: `zig build test` in each folder; `zig build web-test` in `termgate` drives the panel in headless Chrome. The tests against a real nats-server are described in `CLAUDE.md`.
+Automated tests: `zig build test` in each folder; `zig build web-test` in `termgate/termgate` drives the panel in headless Chrome. The tests against a real nats-server are described in `CLAUDE.md`.
 
 ## Security
 
@@ -144,4 +144,4 @@ Built with [Claude Code](https://claude.com/claude-code). I defined the features
 
 ## License
 
-Copyright (c) 2026 [ionova.net](https://ionova.net). MIT (see `LICENSE`). Bundled: Font Awesome Free (`termgate/web/asset/fontawesome/LICENSE.txt`), the Ubuntu font (Ubuntu Font Licence), zig-js (`termgate/vendor/zig-js/LICENSE`) and nayuki's QR Code generator (MIT, in its source).
+Copyright (c) 2026 [ionova.net](https://ionova.net). MIT (see `LICENSE`). Bundled: Font Awesome Free (`termgate/termgate/web/asset/fontawesome/LICENSE.txt`), the Ubuntu font (Ubuntu Font Licence), zig-js (`termgate/termgate/vendor/zig-js/LICENSE`) and nayuki's QR Code generator (MIT, in its source).

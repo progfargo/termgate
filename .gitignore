@@ -5,6 +5,8 @@ zig-out/
 zig-pkg/
 # termgate's data when run from the source tree (database, keys, CA, relay
 # kit): never in the repository
-termgate/data/
+termgate/termgate/data/
 # Instructions for Claude Code, kept locally
 CLAUDE.md
+# The backup program: local paths, not part of the app
+backup/

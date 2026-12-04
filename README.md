@@ -134,6 +134,15 @@ More detail: `docs/architecture.md`.
 
 Need termgate adapted to your fleet, extended, or installed and run for you? [ionova.net](https://ionova.net) provides support and custom development.
 
+## What could come next
+
+termgate gives people a shell on remote devices. The next natural user is an AI agent. A team could ask Claude, or any assistant that speaks MCP, to "check the disk space on every gateway in Istanbul and clean the full ones", and the agent would do the work
+through termgate.
+
+The idea fits the design we already have. The agent would be an ordinary termgate user with its own key and its own list of nodes, and termgate would still approve every session. A small MCP server next to `tgterm` would let the agent list nodes and run commands, and get back their output and exit code instead of an interactive screen.
+
+What makes this worth doing is control, not access. An agent should run only the commands its role allows; anything else should wait for a person to approve it in the panel. Output from a device is data, never instructions, so a log line that tells the model to delete everything must stay harmless. Every command an agent runs should be in the audit, as every command a person runs is today.
+
 ## Origin
 
 termgate is the rewrite of [farlogin](https://github.com/progfargo/farlogin), a prototype. The idea came from this article: [Linux terminals, tty, pty and shell](https://dev.to/napicella/linux-terminals-tty-pty-and-shell-192e).
